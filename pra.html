@@ -1,0 +1,43 @@
+    <input type="text" id="user" placeholder="Enter Username">
+<br><br>
+
+<input type="password" id="pass" placeholder="Enter Password">
+<br><br>
+
+<button onclick="getClick()">LOGIN</button>
+<br><br>
+
+<a href="#" onclick="forgotPassword()">Forgot Password?</a>
+
+<script>
+let username = "admin";
+let password = "admin@123";
+
+function getClick() {
+    let user = document.getElementById("user").value;
+    let pass = document.getElementById("pass").value;
+
+    if (username == user && password == pass) {
+        alert("Login Successfully");
+    } else {
+        alert("Invalid Username or Password");
+    }
+}
+
+function forgotPassword() {
+    let mail = prompt("Enter your Gmail or Mobile Number");
+
+    let otp = Math.floor(Math.random() * 9000) + 1000;
+    alert("Your OTP is: " + otp);
+
+    let userOtp = parseInt(prompt("Enter OTP"));
+
+    if (otp == userOtp) {
+        let newPass = prompt("Enter New Password");
+        password = newPass;
+        alert("Password Changed Successfully!");
+    } else {
+        alert("Wrong OTP");
+    }
+}
+</script>

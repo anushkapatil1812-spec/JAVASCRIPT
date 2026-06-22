@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>UPDATED LOGIN FORM</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background-color: whitesmoke;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container{
+    width: 500px;
+    background-image: linear-gradient(pink,rgb(228, 112, 228));
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+    text-align: center;
+}
+
+.info{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.info input{
+    height: 40px;
+    width: 250px;
+    margin: 10px 0;
+    background-color: black;
+    color: white;
+    border: none;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+button{
+    height: 40px;
+    width: 150px;
+    border: none;
+    background: white;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Please Log-In</h1>
+
+    <div class="info">
+        <input type="text" id="user" placeholder="Enter Username">
+        <input type="password" id="pass" placeholder="Enter Password">
+        <br>
+        <button onclick="getClick()">LOGIN</button>
+        <br><br>
+        <a href="#" onclick="forgotPassword()">Forgot Password?</a>
+        </div>
+</div>
+
+<script>
+let username = "Anushka";
+let password = "anushka@1812";
+
+function getClick() {
+    let user = document.getElementById("user").value;
+    let pass = document.getElementById("pass").value;
+
+    if (username == user && password == pass) {
+        alert("Login Successfully");
+    } else {
+        alert("Invalid Username or Password");
+    }
+}
+
+function forgotPassword() {
+    let mail = prompt("Enter your Gmail or Mobile Number");
+
+    let otp = Math.floor(Math.random() * 9000) + 1000;
+    alert("Your OTP is: " + otp);
+
+    let userOtp = parseInt(prompt("Enter OTP"));
+
+    if (otp == userOtp) {
+        let newPass = prompt("Enter New Password");
+        password = newPass;
+        alert("Password Changed Successfully!");
+    } else {
+        alert("Wrong OTP");
+    }
+}
+</script>
+    
+
+
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let pass = prompt("Enter Password");
+
+if (pass.length < 8) {
+    console.log("Password must be at least 8 characters long");
+}
+
+if (!/[0-9]/.test(pass)) {
+    console.log("Number is missing");
+}
+
+if (!/[A-Z]/.test(pass)) {
+    console.log("Uppercase letter is missing");
+}
+
+
+if (!/[!@#$%^&*.]/.test(pass)) {
+    console.log("Special character is missing");
+}
+
+if (
+    pass.length >= 8 &&
+    /[0-9]/.test(pass) &&
+    /[A-Z]/.test(pass) &&
+    /[!@#$%^&*(),.?":{}|<>]/.test(pass)
+) {
+    console.log("Valid Password");
+}
+    </script>
+</body>
+</html>
