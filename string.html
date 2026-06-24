@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            text-align: center;
+        }
+        button{
+            background-image: linear-gradient(pink,rgb(228, 112, 228));
+            height: 50px;
+            width: 200px;
+            border-radius: 20px;
+        }
+    </style>
+
+</head>
+<body>
+    <h1>TEXT CONVERTER</h1>
+    <textarea name="" id="content" rows="15" cols="50"></textarea>
+    <br><br>
+    <button onclick="convertUppercase()">convertUppercase</button>
+    
+    <button onclick="convertLowercase()">convertLowercase</button>
+    
+    <button onclick="countWords()">countWords</button>
+    <script>
+        let text=document.getElementById("content")
+        function convertUppercase(){
+            text.value=text.value.toUpperCase();
+        }
+        function convertLowercase(){
+            text.value=text.value.toLowerCase();
+        }
+        function countWords(){
+            let a=text.value.split(" ");
+            text.value="TOTAL WORDS:"+ a.length
+        }
+    </script>
+</body>
+</html>

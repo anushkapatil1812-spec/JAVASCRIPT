@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amazon Lite</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background-image:linear-gradient(white));
+}
+
+h1{
+    background-image:linear-gradient(purple,pink);
+    color:black;
+    text-align:center;
+    padding:20px;
+    font-weight: bolder;
+}
+
+#searchbar{
+    display:block;
+    width:50%;
+    margin:20px auto;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid gray;
+    font-size:18px;
+}
+
+#productcontainer{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+
+.card{
+    width:250px;
+    background-image: linear-gradient(pink,blueviolet);
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+    padding:15px;
+    text-align:center;
+
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card h3{
+    margin-top:10px;
+}
+
+.card p{
+    margin-top:8px;
+    color:rgb(2, 86, 2);
+    font-size:20px;
+}
+
+button{
+    margin-top:10px;
+    background:orange;
+    border:none;
+    padding:10px 20px;
+    border-radius:5px;
+    cursor:pointer;
+    align-items: center;
+    justify-content: center;
+    
+}
+
+button:hover{
+    background:gold;
+}
+.btn{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+}
+</style>
+</head>
+<body>
+
+<h1>Amazon Lite</h1>
+
+<input type="text" id="searchbar" placeholder="Search Products">
+
+<div class="btn">
+<button onclick="sortLowToHigh()">Low to High</button>
+
+<button onclick="sortHighToLow()">High to Low</button>
+
+</div>
+<br>
+<div id="productcontainer"></div>
+
+<script>
+
+let container = document.getElementById("productcontainer");
+let search = document.getElementById("searchbar");
+
+let products = [
+{
+img:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500",
+pname:"Laptop",
+cname:"HP",
+price:70000
+},
+
+{
+img:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500",
+pname:"Mobile",
+cname:"Samsung",
+price:25000
+},
+
+{
+img:"https://images.unsplash.com/photo-1585298723682-7115561c51b7?w=500",
+pname:"Headphones",
+cname:"Beats Solo",
+price:3000
+},
+
+{
+img:"https://images.unsplash.com/photo-1545454675-3531b543be5d?w=500",
+pname:"Bluetooth Speaker",
+cname:"Boat",
+price:2000
+},
+
+{
+img:"https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500",
+pname:"PC ",
+cname:"Dell",
+price:15000
+}
+];
+
+function display(list){
+    container.innerHTML="";
+
+    list.forEach((product)=>{
+
+        let div=document.createElement("div");
+        div.className="card";
+
+        div.innerHTML=`
+        <img src="${product.img}">
+        <h3>${product.pname}</h3>
+        <h4>${product.cname}</h4>
+        <p>₹${product.price}</p>
+        <button onclick="buyProduct('${product.pname}')">Buy Now</button>
+        `;
+
+        container.appendChild(div);
+    });
+}
+
+display(products);
+
+search.addEventListener("input",()=>{
+
+    let value = search.value.toLowerCase();
+
+    let filtered = products.filter((product)=>
+        product.pname.toLowerCase().includes(value)
+    );
+
+    display(filtered);
+
+});
+function sortLowToHigh(){
+    products.sort((a,b)=>a.price-b.price);
+    display(products);
+}
+
+function sortHighToLow(){
+    products.sort((a,b)=>b.price-a.price);
+    display(products);
+}
+
+function buyProduct(name){
+    alert(name + " added successfully!");
+}
+
+</script>
+
+</body>
+</html>
