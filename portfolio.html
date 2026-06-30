@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background-image: linear-gradient(black,rgb(60, 2, 63),blue,rgb(249, 73, 103));
+    color:white;
+}
+
+header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 80px;
+    background: #082768;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+header h2{
+    color:#fdfeff;
+}
+
+nav a{
+     text-decoration:none;
+    color:white;
+    margin-left:25px;
+    transition:.3s;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+.hero{
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    padding:80px;
+    flex-wrap:wrap;
+    margin-top:100px; 
+}
+
+.hero-text{
+    max-width:500px;
+}
+
+.hero-text h1{
+    font-size:50px;
+}
+
+.hero-text span{
+    color:#38bdf8;
+}
+
+.hero-text p{
+    margin:20px 0;
+    line-height:28px;
+}
+
+
+
+.hero img{
+    width:350px;
+    border-radius:50%;
+    border:5px solid aqua;
+    box-shadow:0 0 30px aqua;
+    animation:float 3s ease-in-out infinite;
+}
+.logo{
+    display:flex;
+    align-items:center;
+    gap: 2px;  
+}
+
+.logo img{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    animation:spin 5s linear infinite;
+}
+
+@keyframes spin{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+@keyframes float{
+    0%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-20px);
+    }
+    100%{
+        transform:translateY(0);
+    }
+}
+
+
+section{
+    padding:60px 80px;
+}
+
+.title{
+    text-align:center;
+    font-size:35px;
+    margin-bottom:40px;
+    color:#f7f9fa;
+}
+
+.skills{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.skill{
+    background:#1e293b;
+    padding:15px 25px;
+    border-radius:10px;
+    transition:.3s;
+}
+
+.skill:hover{
+    transform:translateY(-5px);
+    background:#38bdf8;
+}
+
+.projects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:10px;
+    overflow:hidden;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card h3{
+    padding:15px;
+}
+
+.card p{
+    padding:0 15px 15px;
+}
+
+.contact{
+    text-align:center;
+}
+
+.contact p{
+    margin:10px;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#111827;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <div class="logo">
+<img src="https://tse1.mm.bing.net/th/id/OIP.GLN3JioNIXjfmhpbKGTQ4AHaHa?rs=1&pid=ImgDetMain&o=7&rm=3">
+
+<h2>Portfolio</h2>
+</div>
+<nav>
+<a href="#">Home</a>
+<a href="#">About</a>
+<a href="#">Skills</a>
+<a href="#">Projects</a>
+<a href="#">Contact</a>
+</nav>
+
+</header>
+
+<div class="hero">
+
+<div class="hero-text">
+<h1>Hello, I'm <span>Anushka</span></h1>
+
+<h2>Frontend Developer</h2>
+
+<p>
+I create beautiful and responsive websites using HTML, CSS and JavaScript.
+</p>
+
+
+
+</div>
+
+<img src="https://cdn-icons-png.flaticon.com/512/6997/6997662.png" alt="Profile">
+
+</div>
+
+<section>
+
+<h2 class="title">My Skills</h2>
+
+<div class="skills">
+
+<div class="skill">HTML</div>
+<div class="skill">CSS</div>
+<div class="skill">JavaScript</div>
+<div class="skill">Git</div>
+<div class="skill">GitHub</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="title">Projects</h2>
+
+<div class="projects">
+
+<div class="card">
+<img src="https://picsum.photos/400/250?1">
+<h3>Portfolio Website</h3>
+<p>Responsive portfolio using HTML & CSS.</p>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/400/250?2">
+<h3>Netflix Clone</h3>
+<p>Netflix landing page clone.</p>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/400/250?3">
+<h3>Login Form</h3>
+<p>Modern login form using HTML & CSS.</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="contact">
+
+<h2 class="title">Contact Me</h2>
+
+<p>📧 anushka@email.com</p>
+<p>📱 +91 9876543210</p>
+<p>🌐 github.com/yourusername</p>
+
+</section>
+
+<footer>
+
+<p>© 2026 Anushka | All Rights Reserved</p>
+
+</footer>
+
+</body>
+</html>
