@@ -1,6 +1,6 @@
 
 console.log("product page");
- export let product={
+ export olet product={
     pname:"mobile",
     cname:"samsung",
     price:7000
